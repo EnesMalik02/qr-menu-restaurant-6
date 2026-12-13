@@ -1,0 +1,22 @@
+{
+  "images": [
+    {
+      "file": "hero-pasta.jpg",
+      "provider": "pixabay",
+      "id": "pixabay:2610762",
+      "photographer": "HoaLuu",
+      "photographerUrl": "https://pixabay.com/users/HoaLuu-5512970/",
+      "pageUrl": "https://pixabay.com/photos/pasta-lunch-dinner-wine-alcohol-2610762/",
+      "license": "Pixabay Content License",
+      "licenseUrl": "https://pixabay.com/service/license-summary/",
+      "alt": "Ahşap masada bir tabak makarna ve şarap şişesi",
+      "addedAt": "2026-12-13T21:59:52.613Z"
+    }
+  ],
+  "footer": [
+    {
+      "text": "Images from Pixabay",
+      "url": "https://pixabay.com"
+    }
+  ]
+}

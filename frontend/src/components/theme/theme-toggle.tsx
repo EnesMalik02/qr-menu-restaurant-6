@@ -9,7 +9,8 @@ export function ThemeToggle() {
     <Button
       variant="ghost"
       size="icon"
-      aria-label={`Switch to ${next} theme`}
+      className="size-11 text-inherit hover:bg-white/15 hover:text-inherit"
+      aria-label={next === "dark" ? "Koyu temaya geç" : "Açık temaya geç"}
       onClick={() => setTheme(next)}
     >
       {resolvedTheme === "dark" ? <Sun aria-hidden /> : <Moon aria-hidden />}

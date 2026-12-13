@@ -1,11 +1,13 @@
 @import "tailwindcss";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/fraunces/wght-italic.css";
+@import "@fontsource-variable/inter";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-sans);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Fraunces Variable", Georgia, serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -39,51 +41,51 @@
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(0.985 0 0);
-  --foreground: oklch(0.205 0 0);
-  --card: oklch(1 0 0);
+  --background: oklch(0.955 0.025 85);
+  --foreground: oklch(0.24 0.03 45);
+  --card: oklch(0.98 0.015 85);
   --card-foreground: var(--foreground);
-  --popover: oklch(1 0 0);
+  --popover: oklch(0.98 0.015 85);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.96 0 0);
-  --secondary-foreground: oklch(0.25 0 0);
-  --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.49 0 0);
-  --accent: oklch(0.95 0 0);
-  --accent-foreground: oklch(0.25 0 0);
+  --primary: oklch(0.3 0.04 40);
+  --primary-foreground: oklch(0.96 0.025 85);
+  --secondary: oklch(0.92 0.03 85);
+  --secondary-foreground: oklch(0.28 0.03 45);
+  --muted: oklch(0.92 0.03 85);
+  --muted-foreground: oklch(0.45 0.03 50);
+  --accent: oklch(0.9 0.04 80);
+  --accent-foreground: oklch(0.28 0.03 45);
   --destructive: oklch(0.55 0.2 27);
   --success: oklch(0.5 0.11 150);
-  --brand: oklch(0.45 0 0);
-  --brand-foreground: oklch(0.985 0 0);
-  --border: oklch(0.91 0 0);
-  --input: oklch(0.88 0 0);
-  --ring: oklch(0.6 0 0);
+  --brand: oklch(0.5 0.15 38);
+  --brand-foreground: oklch(0.98 0.015 85);
+  --border: oklch(0.86 0.03 80);
+  --input: oklch(0.82 0.03 80);
+  --ring: oklch(0.55 0.14 40);
 }
 
 .dark {
-  --background: oklch(0.17 0 0);
-  --foreground: oklch(0.95 0 0);
-  --card: oklch(0.205 0 0);
+  --background: oklch(0.19 0.02 45);
+  --foreground: oklch(0.94 0.02 85);
+  --card: oklch(0.23 0.025 45);
   --card-foreground: var(--foreground);
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.23 0.025 45);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.92 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.26 0 0);
-  --secondary-foreground: oklch(0.92 0 0);
-  --muted: oklch(0.26 0 0);
-  --muted-foreground: oklch(0.72 0 0);
-  --accent: oklch(0.3 0 0);
-  --accent-foreground: oklch(0.92 0 0);
+  --primary: oklch(0.9 0.05 80);
+  --primary-foreground: oklch(0.22 0.03 45);
+  --secondary: oklch(0.28 0.03 45);
+  --secondary-foreground: oklch(0.92 0.02 85);
+  --muted: oklch(0.28 0.03 45);
+  --muted-foreground: oklch(0.74 0.03 80);
+  --accent: oklch(0.32 0.04 50);
+  --accent-foreground: oklch(0.92 0.02 85);
   --destructive: oklch(0.7 0.17 25);
   --success: oklch(0.76 0.13 150);
-  --brand: oklch(0.75 0 0);
-  --brand-foreground: oklch(0.18 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.72 0 0);
+  --brand: oklch(0.78 0.15 68);
+  --brand-foreground: oklch(0.2 0.03 45);
+  --border: oklch(0.95 0.03 85 / 12%);
+  --input: oklch(0.95 0.03 85 / 16%);
+  --ring: oklch(0.78 0.15 68);
 }
 
 @utility app-backdrop {
@@ -94,12 +96,74 @@
   );
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--tilt, -3deg));
+  }
+}
+
+.reveal {
+  transition:
+    opacity 0.8s var(--ease-standard),
+    transform 0.8s var(--ease-standard);
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@utility rise {
+  animation: rise 0.7s var(--ease-standard) both;
+  animation-delay: var(--d, 0ms);
+}
+
 @layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
+  }
   * {
     @apply border-border outline-ring/50;
   }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-foreground antialiased;
